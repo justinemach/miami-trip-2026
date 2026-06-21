@@ -3,26 +3,123 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>miami trip 2026</title>
-    <link rel="preconnect" href="https://esm.sh" />
+    <title>SFO → Miami · The Trip Plan</title>
+    <meta name="description" content="A budget-friendly Miami trip plan for the crew — flights, stays, day-by-day, and a live cost splitter." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./config.js"></script>
   </head>
   <body>
+    <!-- ─── HERO ─────────────────────────────────────────────── -->
+    <header class="hero">
+      <div class="hero__bar">
+        <span class="logo">☀ <b>MIA</b> ’26</span>
+        <nav class="hero__nav">
+          <a href="#flights">Flights</a>
+          <a href="#stays">Stays</a>
+          <a href="#plan">The Plan</a>
+          <a href="#budget">Budget</a>
+        </nav>
+      </div>
+      <div class="hero__body">
+        <p class="kicker">San Francisco → Miami · with the crew</p>
+        <h1>Five nights of<br /><span class="grad">beach, bass &amp; cafecito.</span></h1>
+        <p class="lede">
+          Wed <b>Jul 15</b> → Mon <b>Jul 20, 2026</b>. Budget-minded, South Beach based.
+          Real prices pulled live this week. Tweak the crew size below and the whole trip re-splits itself.
+        </p>
+        <div class="hero__stats" id="heroStats"><!-- filled by app.js --></div>
+      </div>
+    </header>
+
     <main class="shell">
-      <!-- ─── BUILD HERE ─────────────────────────────────────────────── -->
-      <h1>miami trip 2026</h1>
-      <p class="lede">
-        Edit a line, <code>git push</code>, watch it auto-deploy. That's the loop.
-      </p>
+      <!-- ─── WHY JULY ─────────────────────────────────────────── -->
+      <section class="note">
+        <span class="note__tag">heads up</span>
+        July is Miami’s <b>low season</b>: hot, humid, daily afternoon storms, start of hurricane window.
+        That’s exactly why flights ($250 RT) and South Beach hotels (sub-$150/night) are this cheap. Pack a poncho, save a fortune.
+      </section>
 
-      <button id="tap" class="btn">tapped <span id="n">0</span>×</button>
-      <!-- ────────────────────────────────────────────────────────────── -->
+      <!-- ─── FLIGHTS ──────────────────────────────────────────── -->
+      <section id="flights" class="block">
+        <div class="block__head">
+          <h2>✈ Flights</h2>
+          <p>Round-trip SFO ↔ MIA, your dates. Pick one and it drives the budget.</p>
+        </div>
+        <div id="flightList" class="cards"></div>
+      </section>
 
-      <footer class="foot">
-        <span id="mode" class="badge">…</span>
-      </footer>
+      <!-- ─── STAYS ────────────────────────────────────────────── -->
+      <section id="stays" class="block">
+        <div class="block__head">
+          <h2>🏨 Where we crash</h2>
+          <p>South Beach, walkable to the sand & Ocean Drive. Nightly rate splits across the crew.</p>
+        </div>
+        <div id="stayList" class="cards"></div>
+      </section>
+
+      <!-- ─── THE PLAN ─────────────────────────────────────────── -->
+      <section id="plan" class="block">
+        <div class="block__head">
+          <h2>🗓 The day-by-day</h2>
+          <p>Beach + pool, nightlife + dining, and culture, balanced across five days.</p>
+        </div>
+        <div id="itinerary" class="timeline"></div>
+      </section>
+
+      <!-- ─── ACTIVITIES ───────────────────────────────────────── -->
+      <section id="activities" class="block">
+        <div class="block__head">
+          <h2>🎟 Things to do</h2>
+          <p>Toggle what the crew’s into. Included ones roll into the budget (per person).</p>
+        </div>
+        <div id="activityList" class="acts"></div>
+      </section>
+
+      <!-- ─── PACKING ──────────────────────────────────────────── -->
+      <section id="packing" class="block">
+        <div class="block__head">
+          <h2>🧳 Packing checklist</h2>
+          <p>Saved in your browser. Tick as you pack.</p>
+        </div>
+        <div id="packList" class="pack"></div>
+      </section>
     </main>
+
+    <!-- ─── STICKY BUDGET BAR ────────────────────────────────── -->
+    <aside id="budget" class="budget">
+      <div class="budget__inner">
+        <div class="budget__crew">
+          <label>Crew size</label>
+          <div class="stepper">
+            <button id="crewMinus" aria-label="fewer">–</button>
+            <span id="crewN">2</span>
+            <button id="crewPlus" aria-label="more">+</button>
+          </div>
+        </div>
+        <div class="budget__food">
+          <label>Food/fun per day <small id="foodVal">$70</small></label>
+          <input id="food" type="range" min="30" max="150" step="5" value="70" />
+        </div>
+        <div class="budget__total">
+          <div>
+            <span class="budget__label">Per person</span>
+            <span id="perPerson" class="budget__big">$0</span>
+          </div>
+          <div class="budget__trip">
+            <span class="budget__label">Whole trip</span>
+            <span id="tripTotal" class="budget__sub">$0</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="foot">
+      Built with live Stagehand research · prices are real but move daily, so book early.
+      <span id="mode" class="badge">local</span>
+    </footer>
+
     <script type="module" src="./app.js"></script>
   </body>
 </html>
